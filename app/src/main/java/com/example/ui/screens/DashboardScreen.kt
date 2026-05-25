@@ -176,9 +176,18 @@ fun DashboardScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
                                 // Paste Clipboard trigger button
                                 Button(
                                     onClick = {
-                                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                        val clipText = clipboard.primaryClip?.getItemAt(0)?.text?.toString() ?: ""
-                                        viewModel.triggerPaste(clipText, context)
+                                        try {
+                                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                            val primaryClip = clipboard.primaryClip
+                                            val clipText = if (primaryClip != null && primaryClip.itemCount > 0) {
+                                                primaryClip.getItemAt(0)?.text?.toString() ?: ""
+                                            } else {
+                                                ""
+                                            }
+                                            viewModel.triggerPaste(clipText, context)
+                                        } catch (e: Exception) {
+                                            Toast.makeText(context, "Could not access clipboard: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+                                        }
                                     },
                                     colors = ButtonDefaults.buttonColors(
                                         containerColor = SurfaceTile
