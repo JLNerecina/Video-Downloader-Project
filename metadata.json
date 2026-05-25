@@ -1,0 +1,8 @@
+{
+  "name": "Video Downloader",
+  "description": "Download and save TikTok and YouTube videos directly to your device gallery using link inputs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
